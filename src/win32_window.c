@@ -1308,9 +1308,11 @@ static LRESULT CALLBACK windowProc(HWND hWnd, UINT uMsg,
             if (_glfw.hints.window.titlebar)
                 break;
 
-			RECT title_bar_rect = { 0 };
-			InvalidateRect(hWnd, &title_bar_rect, FALSE);
+            RECT title_bar_rect = { 0 };
+            InvalidateRect(hWnd, &title_bar_rect, FALSE);
+            break;
         }
+
         case WM_NCHITTEST:
         {
             if (_glfw.hints.window.titlebar || !hasThickFrame)

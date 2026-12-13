@@ -53,6 +53,11 @@ set(GUI_ONLY_BINARIES empty gamma icon inputlag joysticks tearing threads
 set(CONSOLE_BINARIES allocator clipboard events msaa glfwinfo iconify monitors
     reopen cursor)
 
+if (GLFW_BUILD_WIN32)
+    add_executable(win32-titlebar win32_titlebar.c)
+    list(APPEND CONSOLE_BINARIES win32-titlebar)
+endif()
+
 set_target_properties(${GUI_ONLY_BINARIES} ${CONSOLE_BINARIES} PROPERTIES
                       C_STANDARD 99
                       FOLDER "GLFW3/Tests")

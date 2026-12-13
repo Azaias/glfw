@@ -912,14 +912,17 @@ GLFWAPI void glfwSetWindowAttrib(GLFWwindow* handle, int attrib, int value)
             window->decorated = value;
             if (!window->monitor)
                 _glfw.platform.setWindowDecorated(window, value);
-		case GLFW_TITLEBAR:
-			if (_glfw.hints.window.titlebar == value)
-            	return;
+            return;
+
+        case GLFW_TITLEBAR:
+            if (_glfw.hints.window.titlebar == value)
+                return;
 
             _glfw.hints.window.titlebar = value;
-    	    if (!window->monitor)
+            if (!window->monitor)
                 _glfw.platform.setWindowTitleBar(window, value);
             return;
+
         case GLFW_FLOATING:
             window->floating = value;
             if (!window->monitor)
